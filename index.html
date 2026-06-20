@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniel · Plan de Pretemporada</title>
+<meta name="theme-color" content="#0E1B2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230E1B2C' d='M32 2 60 14v18c0 18-12 28-28 30C16 60 4 50 4 32V14Z'/%3E%3Ccircle cx='32' cy='30' r='10' fill='none' stroke='%23C9A227' stroke-width='3'/%3E%3Cpath d='M32 22v16M24 30h16' stroke='%23C9A227' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1B2C;
+    --ink-2:#16263C;
+    --paper:#F7F5EF;
+    --paper-2:#EFEAE0;
+    --gold:#C9A227;
+    --green:#2F6B3C;
+    --green-bg:#E4EEE3;
+    --amber:#C98A1A;
+    --amber-bg:#F6E9D2;
+    --red:#C8102E;
+    --red-bg:#F7DEE2;
+    --line:#D9D3C4;
+    --text-soft:#5B6472;
+    --display:'Anton',sans-serif;
+    --body:'Work Sans',sans-serif;
+    --mono:'Space Mono',monospace;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:84px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 18px;}
+
+  /* HERO */
+  .hero{
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 46px),
+      radial-gradient(120% 140% at 50% -20%, #1C2E47 0%, var(--ink) 60%);
+    color:var(--paper);
+    padding:30px 18px 26px;
+    border-bottom:3px solid var(--gold);
+  }
+  .hero-inner{max-width:560px;margin:0 auto;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;}
+  .player-name{
+    font-family:var(--display);
+    font-size:clamp(34px,9vw,46px);
+    letter-spacing:.01em;
+    margin:6px 0 2px;
+    line-height:1;
+  }
+  .player-role{
+    font-family:var(--mono);
+    font-size:13px;
+    color:#C7D0DC;
+    letter-spacing:.04em;
+  }
+  .countdown{
+    margin-top:22px;
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:18px;
+  }
+  .countdown-num{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(46px,16vw,64px);
+    color:var(--paper);
+  }
+  .countdown-label{font-size:13px;color:#C7D0DC;max-width:160px;}
+  .countdown-label b{color:var(--gold);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;}
+  .phase-dots{display:flex;gap:6px;margin-top:16px;}
+  .phase-dots span{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18);}
+  .phase-dots span.done{background:var(--gold);}
+  .phase-dots span.now{background:var(--paper);}
+
+  /* TABS */
+  .tabbar{
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--ink);
+    display:flex;
+    border-top:1px solid rgba(255,255,255,.08);
+    z-index:50;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tabbtn{
+    flex:1;background:none;border:none;color:#8C97A6;
+    font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;
+    padding:12px 4px 10px;cursor:pointer;text-align:center;
+  }
+  .tabbtn .dot{display:block;width:5px;height:5px;border-radius:50%;background:transparent;margin:0 auto 6px;}
+  .tabbtn.active{color:var(--paper);}
+  .tabbtn.active .dot{background:var(--gold);}
+
+  main{padding-top:22px;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  h2.section-title{
+    font-family:var(--display);
+    font-size:26px;
+    letter-spacing:.01em;
+    margin:0 0 4px;
+  }
+  .section-sub{color:var(--text-soft);font-size:14px;margin:0 0 18px;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px;
+    margin-bottom:14px;
+  }
+  .card-title{font-weight:700;font-size:15px;margin:0 0 6px;}
+  .card p{margin:0;font-size:14px;color:var(--ink-2);}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.03em;
+    padding:3px 9px;border-radius:20px;font-weight:700;
+  }
+  .chip.green{background:var(--green-bg);color:var(--green);}
+  .chip.amber{background:var(--amber-bg);color:var(--amber);}
+  .chip.red{background:var(--red-bg);color:var(--red);}
+  .chip.ink{background:var(--paper-2);color:var(--ink-2);}
+
+  .phase-card{display:flex;gap:12px;align-items:flex-start;}
+  .phase-num{
+    font-family:var(--mono);font-weight:700;font-size:13px;
+    background:var(--ink);color:var(--gold);
+    width:30px;height:30px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .phase-meta{font-family:var(--mono);font-size:11px;color:var(--text-soft);margin-top:4px;}
+
+  .callout{
+    background:var(--ink);color:var(--paper);
+    border-radius:var(--radius);padding:18px;margin-bottom:18px;
+    border:1px solid var(--ink);
+  }
+  .callout h3{font-family:var(--display);font-size:19px;margin:0 0 8px;color:var(--gold);font-weight:normal;}
+  .callout p{margin:0 0 8px;font-size:14px;color:#D7DEE7;}
+  .callout ul{margin:8px 0 0;padding-left:18px;}
+  .callout li{font-size:13.5px;color:#D7DEE7;margin-bottom:6px;}
+  .callout li b{color:#fff;}
+
+  /* Phase sub-tabs */
+  .subtabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}
+  .subtabbtn{
+    font-family:var(--mono);font-size:11px;letter-spacing:.03em;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:20px;padding:7px 13px;white-space:nowrap;cursor:pointer;
+  }
+  .subtabbtn.active{background:var(--ink);color:var(--gold);border-color:var(--ink);}
+  .phase-panel{display:none;}
+  .phase-panel.active{display:block;}
+
+  .phase-head{margin-bottom:14px;}
+  .phase-head h3{font-family:var(--display);font-size:22px;margin:2px 0 4px;}
+  .phase-head .range{font-family:var(--mono);font-size:12px;color:var(--text-soft);}
+  .phase-head .focus{font-size:14px;color:var(--ink-2);margin-top:6px;}
+
+  .day-acc{border-bottom:1px solid var(--line);}
+  .day-acc:last-child{border-bottom:none;}
+  .day-acc-head{display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer;}
+  .day-check{width:20px;height:20px;flex-shrink:0;accent-color:var(--green);}
+  .day-name{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--text-soft);width:40px;flex-shrink:0;}
+  .day-info{flex:1;min-width:0;}
+  .day-session{font-size:14px;font-weight:600;}
+  .day-dur{font-family:var(--mono);font-size:11px;color:var(--text-soft);white-space:nowrap;}
+  .day-arrow{font-family:var(--mono);color:var(--text-soft);font-size:13px;transition:transform .2s;flex-shrink:0;}
+  .day-acc.open .day-arrow{transform:rotate(180deg);}
+  .day-acc.open .day-acc-head{padding-bottom:8px;}
+  .day-acc-body{display:none;padding:2px 0 16px;}
+  .day-acc.open .day-acc-body{display:block;}
+  .sess-label{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft);margin:12px 0 6px;}
+  .sess-label:first-child{margin-top:0;}
+  .sess-note{font-size:13.5px;color:var(--ink-2);margin:0;}
+
+  .ex-group{margin-top:0;}
+  .ex-group h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft);margin:0 0 8px;font-family:var(--mono);font-weight:700;}
+  .ex-row{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 0;border-bottom:1px dashed var(--line);
+  }
+  .ex-row:last-child{border-bottom:none;}
+  .ex-check{width:18px;height:18px;flex-shrink:0;accent-color:var(--ink);}
+  .ex-name{flex:1;font-size:13.5px;}
+  .ex-stat{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--paper-2);padding:3px 8px;border-radius:6px;color:var(--ink);white-space:nowrap;}
+
+  .reset-btn{
+    margin-top:14px;width:100%;
+    background:none;border:1px dashed var(--line);color:var(--text-soft);
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+    padding:9px;border-radius:10px;cursor:pointer;
+  }
+
+  .accordion{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;background:#fff;}
+  .accordion-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 16px;cursor:pointer;font-weight:700;font-size:14.5px;
+  }
+  .accordion-head .arrow{font-family:var(--mono);color:var(--text-soft);transition:transform .2s;}
+  .accordion.open .arrow{transform:rotate(180deg);}
+  .accordion-body{display:none;padding:0 16px 16px;font-size:14px;color:var(--ink-2);}
+  .accordion.open .accordion-body{display:block;}
+  .accordion-body ul{margin:0;padding-left:18px;}
+  .accordion-body li{margin-bottom:6px;}
+
+  .signal-card{display:flex;gap:12px;align-items:center;padding:14px;border-radius:var(--radius);margin-bottom:10px;border:1px solid var(--line);}
+  .signal-card .swatch{width:14px;height:18px;border-radius:3px;flex-shrink:0;transform:rotate(-4deg);}
+  .signal-card.g .swatch{background:var(--green);}
+  .signal-card.a .swatch{background:var(--amber);}
+  .signal-card.r .swatch{background:var(--red);}
+  .signal-card h4{margin:0 0 2px;font-size:14px;}
+  .signal-card p{margin:0;font-size:13px;color:var(--text-soft);}
+
+  .alarm-list{background:var(--red-bg);border:1px solid #E6B6BF;border-radius:var(--radius);padding:16px;margin-top:14px;}
+  .alarm-list h4{color:var(--red);margin:0 0 8px;font-size:14px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.03em;}
+  .alarm-list ul{margin:0;padding-left:18px;}
+  .alarm-list li{font-size:13.5px;margin-bottom:6px;color:#7A1424;}
+
+  .closing{
+    background:var(--ink);color:var(--paper);
+    border-radius:var(--radius);padding:24px 20px;
+    border-left:4px solid var(--gold);
+  }
+  .closing p{font-size:16px;line-height:1.7;margin:0 0 14px;}
+  .closing p:last-child{margin-bottom:0;}
+  .closing .sign{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.04em;margin-top:18px;}
+
+  footer{text-align:center;padding:30px 18px 10px;color:var(--text-soft);font-size:11.5px;font-family:var(--mono);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow" id="phaseEyebrow">Cargando…</span>
+    <h1 class="player-name">DANIEL</h1>
+    <div class="player-role">Interior · Organizador · Mediapunta — Infantil 2º año</div>
+    <div class="countdown">
+      <div class="countdown-num" id="countdownNum">--</div>
+      <div class="countdown-label"><b>Pretemporada</b> días para el 1 de septiembre</div>
+    </div>
+    <div class="phase-dots" id="phaseDots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <button class="tabbtn active" data-tab="resumen"><span class="dot"></span>Resumen</button>
+  <button class="tabbtn" data-tab="fases"><span class="dot"></span>Fases</button>
+  <button class="tabbtn" data-tab="cuidados"><span class="dot"></span>Cuidados</button>
+  <button class="tabbtn" data-tab="senales"><span class="dot"></span>Señales</button>
+  <button class="tabbtn" data-tab="paraTi"><span class="dot"></span>Para ti</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- RESUMEN -->
+  <section class="tab-panel active" id="resumen">
+    <h2 class="section-title">El plan, en corto</h2>
+    <p class="section-sub">Del 22 de junio al 1 de septiembre · 10 semanas hasta la pretemporada</p>
+
+    <div class="card">
+      <p><b>El objetivo no es exprimirte al máximo este verano.</b> Es construir una base sólida — fuerza, control de rodilla, técnica de carrera y salto — de forma progresiva, para llegar fuerte, fresco y sin volver a parar por la rodilla. Eso es justo lo que de verdad va a hacerte destacar: muchos entrenan, pocos entrenan bien y sin cortes.</p>
+    </div>
+
+    <div class="card" style="border-color:var(--amber);background:var(--amber-bg);">
+      <p class="card-title" style="color:var(--amber);">Antes de la Fase 2</p>
+      <p>Se recomienda una revisión rápida con el fisio/médico que dio el alta, para confirmar que está liberado para saltar, esprintar a tope y hacer cambios de dirección bruscos.</p>
+    </div>
+
+    <div class="card phase-card"><div class="phase-num">1</div><div><p class="card-title">Base y control</p><p>Fuerza general, control de rodilla, condición sin impacto</p><div class="phase-meta">22 jun – 12 jul · Impacto: ninguno</div></div></div>
+    <div class="card phase-card"><div class="phase-num">2</div><div><p class="card-title">Reintroducción</p><p>Saltos suaves, técnica de sprint, cambios de dirección moderados</p><div class="phase-meta">13 jul – 2 ago · Impacto: bajo-medio</div></div></div>
+    <div class="card phase-card"><div class="phase-num">3</div><div><p class="card-title">Progresión específica</p><p>Intensidad de fútbol, sprints repetidos, balón + físico</p><div class="phase-meta">3 ago – 23 ago · Impacto: medio-alto</div></div></div>
+    <div class="card phase-card"><div class="phase-num">4</div><div><p class="card-title">Puesta a punto</p><p>Afinar, frescura, confianza para el primer día</p><div class="phase-meta">24 ago – 30 ago · Impacto: medio (volumen bajo)</div></div></div>
+
+    <div class="callout">
+      <h3>Tu posición: interior / organizador / mediapunta</h3>
+      <p>Lo que más te va a pesar en un partido no es la velocidad punta en línea recta, es repetir esfuerzos cortos a tope durante 60-70 minutos, girarte rápido y decidir bien cuando ya estás cansado. Por eso priorizamos:</p>
+      <ul>
+        <li><b>Resistencia específica (RSA):</b> sprints cortos repetidos, no carreras largas.</li>
+        <li><b>Agilidad en espacio reducido:</b> giros, cambios de apoyo, recepción de espaldas.</li>
+        <li><b>Cambios de ritmo:</b> acelerar–frenar–acelerar.</li>
+        <li><b>Core:</b> para aguantar contactos y girarte con el balón.</li>
+        <li><b>Decidir cansado:</b> rondos con fatiga acumulada en la Fase 3.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FASES -->
+  <section class="tab-panel" id="fases">
+    <h2 class="section-title">Las 4 fases</h2>
+    <p class="section-sub">Marca lo que vayas completando. Se guarda en tu móvil.</p>
+
+    <div class="subtabs">
+      <button class="subtabbtn active" data-phase="p1">Fase 1</button>
+      <button class="subtabbtn" data-phase="p2">Fase 2</button>
+      <button class="subtabbtn" data-phase="p3">Fase 3</button>
+      <button class="subtabbtn" data-phase="p4">Fase 4</button>
+    </div>
+
+    <!-- FASE 1 -->
+    <div class="phase-panel active" id="p1">
+      <div class="phase-head">
+        <span class="chip ink">22 jun – 12 jul</span>
+        <h3>Base y control</h3>
+        <p class="focus">Fuerza de pierna y cadera, control de rodilla, condición general. Cero saltos, cero sprints a tope. Toca un día para ver el detalle.</p>
+      </div>
+      <div class="card">
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-lun">
+            <span class="day-name">Lun</span>
+            <div class="day-info"><div class="day-session">Fuerza A + prevención</div></div>
+            <span class="day-dur">35-40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Objetivo</div><p class="sess-note">Fuerza de base y control de rodilla.</p>
+            <div class="sess-label">Calentamiento</div><p class="sess-note">Rutina de prevención (10 min) — la tienes en la pestaña Cuidados.</p>
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-lun-1"><span class="ex-name">Sentadilla a silla (rodilla alineada)</span><span class="ex-stat">3×10</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-lun-2"><span class="ex-name">Puente de glúteo a 1 pierna</span><span class="ex-stat">3×10</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-lun-3"><span class="ex-name">Spanish squat (isométrico)</span><span class="ex-stat">3×30-40s</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-lun-4"><span class="ex-name">Plancha frontal</span><span class="ex-stat">3×25-30s</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-lun-5"><span class="ex-name">Elevación de talones</span><span class="ex-stat">3×15</span></div>
+            </div>
+            <div class="sess-label">Vuelta a la calma</div><p class="sess-note">Estiramiento suave de cuádriceps e isquios, 3-5 min.</p>
+            <div style="margin-top:10px;"><span class="chip green">Intensidad moderada</span></div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-mar">
+            <span class="day-name">Mar</span>
+            <div class="day-info"><div class="day-session">Piscina / balón libre</div></div>
+            <span class="day-dur">30-40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Objetivo</div><p class="sess-note">Condición física sin impacto, disfrutar.</p>
+            <div class="sess-label">Qué hacer</div>
+            <p class="sess-note">20-30 min nadando o jugando en el agua, ritmo cómodo. Si quieres, después unos toques de balón suaves, sin cambios de dirección bruscos ni contacto.</p>
+            <div style="margin-top:10px;"><span class="chip green">Intensidad baja-moderada</span></div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-mie">
+            <span class="day-name">Mié</span>
+            <div class="day-info"><div class="day-session">Descanso / movilidad suave</div></div>
+            <span class="day-dur">10-15'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Si el cuerpo pide algo, solo movilidad ligera de cadera y tobillo, sin carga. Si no, descanso total — también es entrenamiento.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-jue">
+            <span class="day-name">Jue</span>
+            <div class="day-info"><div class="day-session">Fuerza B + prevención</div></div>
+            <span class="day-dur">35-40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Objetivo</div><p class="sess-note">Complementar la Fuerza A — más cadera y core.</p>
+            <div class="sess-label">Calentamiento</div><p class="sess-note">Rutina de prevención (10 min).</p>
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-jue-1"><span class="ex-name">Step-up bajo</span><span class="ex-stat">3×8</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-jue-2"><span class="ex-name">Clamshell con banda</span><span class="ex-stat">3×12</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-jue-3"><span class="ex-name">Dead bug</span><span class="ex-stat">3×8</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-jue-4"><span class="ex-name">Zancada estática</span><span class="ex-stat">3×8</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f1-jue-5"><span class="ex-name">Pallof press con banda</span><span class="ex-stat">3×10</span></div>
+            </div>
+            <div class="sess-label">Vuelta a la calma</div><p class="sess-note">Estiramiento suave, 3-5 min.</p>
+            <div style="margin-top:10px;"><span class="chip green">Intensidad moderada</span></div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-vie">
+            <span class="day-name">Vie</span>
+            <div class="day-info"><div class="day-session">Pádel: agilidad suave + balón</div></div>
+            <span class="day-dur">30'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Qué hacer</div>
+            <p class="sess-note">Desplazamientos laterales suaves en la pista, toques de balón, juego de pies. Sin sprints a tope.</p>
+            <div style="margin-top:10px;"><span class="chip green">Intensidad baja-moderada</span></div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-sab">
+            <span class="day-name">Sáb</span>
+            <div class="day-info"><div class="day-session">Diversión libre</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Playa, piscina, lo que te apetezca. Esto también forma parte del plan.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f1-dom">
+            <span class="day-name">Dom</span>
+            <div class="day-info"><div class="day-session">Descanso</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Descanso total, sin entrenamientos extra.</p>
+          </div>
+        </div>
+
+        <button class="reset-btn" data-reset="f1-">Reiniciar semana</button>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase-panel" id="p2">
+      <div class="phase-head">
+        <span class="chip ink">13 jul – 2 ago</span>
+        <h3>Reintroducción</h3>
+        <p class="focus">Saltos suaves y técnica de sprint, solo si el semáforo está en verde. Si hay amarillo, repite la semana antes de avanzar.</p>
+      </div>
+      <div class="card">
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-lun">
+            <span class="day-name">Lun</span>
+            <div class="day-info"><div class="day-session">Fuerza (progresión) + prevención</div></div>
+            <span class="day-dur">35-40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Calentamiento</div><p class="sess-note">Rutina de prevención.</p>
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-lun-1"><span class="ex-name">Sentadilla goblet (mancuerna ligera)</span><span class="ex-stat">3×10</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-lun-2"><span class="ex-name">Bulgarian split squat asistido</span><span class="ex-stat">2×8</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-lun-3"><span class="ex-name">Nordic curl asistido</span><span class="ex-stat">2×4</span></div>
+            </div>
+            <p class="sess-note" style="margin-top:8px;">Complementa con 2-3 ejercicios de Fuerza A/B de la Fase 1, los que mejor te hayan ido.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-mar">
+            <span class="day-name">Mar</span>
+            <div class="day-info"><div class="day-session">Técnica de carrera + saltos suaves</div></div>
+            <span class="day-dur">25-30'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Calentamiento</div><p class="sess-note">Rutina de prevención reducida (5 min).</p>
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-mar-1"><span class="ex-name">Pogo hops (tobillo)</span><span class="ex-stat">2×6</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-mar-2"><span class="ex-name">Salto a cajón bajo, caída suave</span><span class="ex-stat">2×5</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-mar-3"><span class="ex-name">Skipping / taloneos, técnica de carrera</span><span class="ex-stat">3-4×20m</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-mar-4"><span class="ex-name">Aceleraciones progresivas 70-80%, 10-15m</span><span class="ex-stat">4-6×</span></div>
+            </div>
+            <p class="sess-note" style="margin-top:8px;">Foco en técnica, no en velocidad máxima.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-mie">
+            <span class="day-name">Mié</span>
+            <div class="day-info"><div class="day-session">Piscina / descanso activo</div></div>
+            <span class="day-dur">20-30'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">20-30 min de natación o movimiento suave en el agua. Recuperación, no exigencia.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-jue">
+            <span class="day-name">Jue</span>
+            <div class="day-info"><div class="day-session">Fuerza (progresión) + prevención</div></div>
+            <span class="day-dur">35-40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Calentamiento</div><p class="sess-note">Rutina de prevención.</p>
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-jue-1"><span class="ex-name">Sentadilla goblet (mancuerna ligera)</span><span class="ex-stat">3×10</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-jue-2"><span class="ex-name">Bulgarian split squat asistido</span><span class="ex-stat">2×8</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-jue-3"><span class="ex-name">Nordic curl asistido</span><span class="ex-stat">2×4</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-vie">
+            <span class="day-name">Vie</span>
+            <div class="day-info"><div class="day-session">Agilidad en pádel + balón</div></div>
+            <span class="day-dur">30'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-vie-1"><span class="ex-name">Cambios de dirección, ángulo abierto</span><span class="ex-stat">4-5×</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f2-vie-2"><span class="ex-name">Agilidad en espacio reducido: giros, recepción de espaldas</span><span class="ex-stat">4-5×15-20s</span></div>
+            </div>
+            <p class="sess-note" style="margin-top:8px;">Cierra con 10 min de control y pase en movimiento.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-sab">
+            <span class="day-name">Sáb</span>
+            <div class="day-info"><div class="day-session">Diversión / playa</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Si estás en la playa, la arena es perfecta para correr suave: bajo impacto y fortalece el tobillo. Si no, lo que te apetezca.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f2-dom">
+            <span class="day-name">Dom</span>
+            <div class="day-info"><div class="day-session">Descanso</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Descanso total.</p>
+          </div>
+        </div>
+
+        <button class="reset-btn" data-reset="f2-">Reiniciar semana</button>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase-panel" id="p3">
+      <div class="phase-head">
+        <span class="chip ink">3 ago – 23 ago</span>
+        <h3>Progresión específica</h3>
+        <p class="focus">Sprints repetidos, cambios de dirección a más velocidad, saltos reactivos, balón combinado con físico.</p>
+      </div>
+      <div class="card">
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-lun">
+            <span class="day-name">Lun</span>
+            <div class="day-info"><div class="day-session">Fuerza (carga moderada) + prevención</div></div>
+            <span class="day-dur">40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Calentamiento</div><p class="sess-note">Rutina de prevención.</p>
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-lun-1"><span class="ex-name">Circuito de fuerza: ejercicios ya conocidos, más carga</span><span class="ex-stat">3×8-10</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-mar">
+            <span class="day-name">Mar</span>
+            <div class="day-info"><div class="day-session">Velocidad y RSA</div></div>
+            <span class="day-dur">30'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-mar-1"><span class="ex-name">RSA: sprints 15-20m al 85-90%</span><span class="ex-stat">5-6× / 30-40s desc.</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-mar-2"><span class="ex-name">Cambios de dirección, ángulo cerrado, con balón</span><span class="ex-stat">5-6×</span></div>
+            </div>
+            <p class="sess-note" style="margin-top:8px;">Descanso completo entre sprints: calidad antes que cantidad.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-mie">
+            <span class="day-name">Mié</span>
+            <div class="day-info"><div class="day-session">Recuperación activa</div></div>
+            <span class="day-dur">20'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Piscina o movilidad suave. Bajar pulsaciones, no sumar carga.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-jue">
+            <span class="day-name">Jue</span>
+            <div class="day-info"><div class="day-session">Fuerza + pliometría progresiva</div></div>
+            <span class="day-dur">40'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-jue-1"><span class="ex-name">Circuito de fuerza: ejercicios ya conocidos, más carga</span><span class="ex-stat">3×8-10</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-jue-2"><span class="ex-name">Pliometría reactiva: salto-caída-salto</span><span class="ex-stat">3×5</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-vie">
+            <span class="day-name">Vie</span>
+            <div class="day-info"><div class="day-session">Agilidad + balón a intensidad alta</div></div>
+            <span class="day-dur">35'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="sess-label">Parte principal</div>
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-vie-1"><span class="ex-name">Cambios de dirección a más velocidad, con balón</span><span class="ex-stat">5-6×</span></div>
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f3-vie-2"><span class="ex-name">Rondo / posesión con fatiga, justo después</span><span class="ex-stat">5-8'</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-sab">
+            <span class="day-name">Sáb</span>
+            <div class="day-info"><div class="day-session">Diversión / partido informal</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Si te apetece jugar un partido informal, adelante — esto también es entrenar.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f3-dom">
+            <span class="day-name">Dom</span>
+            <div class="day-info"><div class="day-session">Descanso</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Descanso total.</p>
+          </div>
+        </div>
+
+        <button class="reset-btn" data-reset="f3-">Reiniciar semana</button>
+      </div>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="phase-panel" id="p4">
+      <div class="phase-head">
+        <span class="chip ink">24 ago – 30 ago</span>
+        <h3>Puesta a punto</h3>
+        <p class="focus">Bajar volumen un 30-40%, mantener intensidad en toques cortos, llegar fresco al primer día de pretemporada.</p>
+      </div>
+      <div class="card">
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f4-lun">
+            <span class="day-name">Lun</span>
+            <div class="day-info"><div class="day-session">Activación corta</div></div>
+            <span class="day-dur">15-20'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f4-lun-1"><span class="ex-name">Aceleraciones cortas + toques de balón</span><span class="ex-stat">15-20'</span></div>
+            </div>
+            <p class="sess-note" style="margin-top:8px;">Busca sensaciones frescas, no fatiga.</p>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f4-mar">
+            <span class="day-name">Mar</span>
+            <div class="day-info"><div class="day-session">Descanso / diversión</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body"><p class="sess-note">Ajusta según cómo te sientas. La prioridad es llegar fresco.</p></div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f4-jue">
+            <span class="day-name">Jue</span>
+            <div class="day-info"><div class="day-session">Activación corta</div></div>
+            <span class="day-dur">15-20'</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <div class="ex-group">
+              <div class="ex-row"><input type="checkbox" class="ex-check" data-key="f4-jue-1"><span class="ex-name">Aceleraciones cortas + toques de balón</span><span class="ex-stat">15-20'</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-acc">
+          <div class="day-acc-head">
+            <input type="checkbox" class="day-check" data-key="f4-resto">
+            <span class="day-name">Resto</span>
+            <div class="day-info"><div class="day-session">Descanso y diversión</div></div>
+            <span class="day-dur">—</span><span class="day-arrow">⌄</span>
+          </div>
+          <div class="day-acc-body">
+            <p class="sess-note">Prioridad total al descanso y al sueño. Última revisión mental: ¿cómo está la rodilla? Si todo verde, listo para arrancar fuerte el 1 de septiembre.</p>
+          </div>
+        </div>
+
+        <button class="reset-btn" data-reset="f4-">Reiniciar semana</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUIDADOS -->
+  <section class="tab-panel" id="cuidados">
+    <h2 class="section-title">Cuidados</h2>
+    <p class="section-sub">Prevención, comida y sueño — la parte que no se ve pero que marca la diferencia.</p>
+
+    <div class="card">
+      <p class="card-title">Rutina de prevención · 10 min</p>
+      <p style="margin-bottom:10px;">Antes de cada sesión de fuerza, velocidad o partido.</p>
+      <div class="ex-row"><input type="checkbox" class="ex-check" data-key="prev-1"><span class="ex-name">Movilidad de cadera y tobillo</span><span class="ex-stat">2'</span></div>
+      <div class="ex-row"><input type="checkbox" class="ex-check" data-key="prev-2"><span class="ex-name">Activación de glúteo (puente, clamshell)</span><span class="ex-stat">2'</span></div>
+      <div class="ex-row"><input type="checkbox" class="ex-check" data-key="prev-3"><span class="ex-name">Equilibrio a 1 pierna con balón</span><span class="ex-stat">2×20s</span></div>
+      <div class="ex-row"><input type="checkbox" class="ex-check" data-key="prev-4"><span class="ex-name">Aterrizaje desde escalón bajo, rodilla alineada</span><span class="ex-stat">5×</span></div>
+      <div class="ex-row"><input type="checkbox" class="ex-check" data-key="prev-5"><span class="ex-name">Estiramiento suave cuádriceps/isquios</span><span class="ex-stat">2'</span></div>
+      <button class="reset-btn" data-reset="prev-">Reiniciar</button>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-head">Nutrición e hidratación <span class="arrow">⌄</span></div>
+      <div class="accordion-body">
+        <ul>
+          <li>Come suficiente, sin restricciones — está creciendo y entrenando.</li>
+          <li>Proteína (huevo, pescado, pollo, legumbres, lácteos) + hidratos (arroz, pasta, pan, fruta) + grasas buenas (aceite de oliva, frutos secos).</li>
+          <li>En días de playa o calor, hidratación extra antes, durante y después.</li>
+          <li>Algo ligero antes de entrenar (fruta, tostada) y proteína + hidratos después.</li>
+          <li>Nada de dietas ni restricciones.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-head">Sueño <span class="arrow">⌄</span></div>
+      <div class="accordion-body">
+        <p>Duerme genial — solo hay que cuidar que el verano y las vacaciones no lo desordenen del todo. Un horario más o menos estable ayuda a que el cuerpo recupere y la rodilla siga consolidando bien.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÑALES -->
+  <section class="tab-panel" id="senales">
+    <h2 class="section-title">Sistema de tarjetas</h2>
+    <p class="section-sub">Revisad esto cada 2-3 días, sin convertirlo en interrogatorio.</p>
+
+    <div class="signal-card g"><div class="swatch"></div><div><h4>Verde — sigue así</h4><p>Sin molestias, ni durante ni después. Plan con normalidad.</p></div></div>
+    <div class="signal-card a"><div class="swatch"></div><div><h4>Amarillo — vigila</h4><p>Molestia leve al final, desaparece en horas. Mantén la carga, no avances de fase.</p></div></div>
+    <div class="signal-card r"><div class="swatch"></div><div><h4>Rojo — para</h4><p>Dolor durante la actividad, hinchazón, cojera, o molestia +24-48h. Frío/reposo y consulta profesional.</p></div></div>
+
+    <div class="accordion" style="margin-top:18px;">
+      <div class="accordion-head">Indicadores de mejora <span class="arrow">⌄</span></div>
+      <div class="accordion-body">
+        <ul>
+          <li>Semáforo en verde la mayoría de semanas.</li>
+          <li>Mejor equilibrio a una pierna (más segundos, más estable).</li>
+          <li>Más repeticiones con buena técnica en los mismos ejercicios.</li>
+          <li>Energía percibida (1-5) antes y después de entrenar.</li>
+          <li>Ganas de entrenar — esto importa tanto como lo físico.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alarm-list">
+      <h4>Señales de alarma</h4>
+      <ul>
+        <li>Dolor durante la actividad (no solo al final)</li>
+        <li>Hinchazón visible en la rodilla</li>
+        <li>Cojera, aunque sea leve</li>
+        <li>Molestia que dura más de 24-48h</li>
+        <li>Dolor nocturno</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARA TI -->
+  <section class="tab-panel" id="paraTi">
+    <h2 class="section-title">Para ti, Daniel</h2>
+    <div class="closing">
+      <p>Este verano no se trata de hacer el entrenamiento más duro de todos. Se trata de llegar a septiembre sin que la rodilla te frene.</p>
+      <p>Vamos a ir subiendo poco a poco: primero fuerza y control, luego saltos y velocidad, y al final ya estarás a tope para la pretemporada.</p>
+      <p>Si en algún momento notas algo raro en la rodilla, dilo. No pasa nada — eso forma parte de entrenar bien, no de fallar.</p>
+      <p>Y sobre todo, disfruta del verano. Para eso también está.</p>
+      <div class="sign">— Tu plan, verano 2026</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Plan personal de Daniel · Hecho para el verano 2026</footer>
+
+<script>
+  // ---- Tabs principales ----
+  document.querySelectorAll('.tabbtn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({top:0,behavior:'instant'});
+    });
+  });
+
+  // ---- Sub-tabs de fases ----
+  document.querySelectorAll('.subtabbtn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.subtabbtn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.phase-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.phase).classList.add('active');
+    });
+  });
+
+  // ---- Acordeones ----
+  document.querySelectorAll('.accordion-head').forEach(head=>{
+    head.addEventListener('click',()=>{
+      head.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ---- Días desplegables dentro de cada fase ----
+  document.querySelectorAll('.day-acc-head').forEach(head=>{
+    head.addEventListener('click',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      head.closest('.day-acc').classList.toggle('open');
+    });
+  });
+
+  // ---- Checkboxes persistentes ----
+  function wireCheckboxes(){
+    document.querySelectorAll('input[type=checkbox][data-key]').forEach(cb=>{
+      const saved = localStorage.getItem('daniel_'+cb.dataset.key);
+      cb.checked = saved === '1';
+      cb.addEventListener('change', ()=> localStorage.setItem('daniel_'+cb.dataset.key, cb.checked ? '1':'0'));
+    });
+  }
+  wireCheckboxes();
+
+  document.querySelectorAll('[data-reset]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const prefixes = btn.dataset.reset.split(',');
+      document.querySelectorAll('input[type=checkbox][data-key]').forEach(cb=>{
+        if(prefixes.some(p=>cb.dataset.key.startsWith(p))){
+          cb.checked = false;
+          localStorage.setItem('daniel_'+cb.dataset.key,'0');
+        }
+      });
+    });
+  });
+
+  // ---- Cuenta atrás y fase actual ----
+  (function(){
+    const target = new Date('2026-09-01T00:00:00');
+    const phases = [
+      {start:new Date('2026-06-22'), end:new Date('2026-07-12'), label:'Fase 1 · Base y control'},
+      {start:new Date('2026-07-13'), end:new Date('2026-08-02'), label:'Fase 2 · Reintroducción'},
+      {start:new Date('2026-08-03'), end:new Date('2026-08-23'), label:'Fase 3 · Progresión específica'},
+      {start:new Date('2026-08-24'), end:new Date('2026-08-30'), label:'Fase 4 · Puesta a punto'}
+    ];
+    const now = new Date();
+    const diffDays = Math.max(0, Math.ceil((target - now) / 86400000));
+    document.getElementById('countdownNum').textContent = diffDays;
+
+    let currentIdx = -1;
+    phases.forEach((p,i)=>{ if(now >= p.start && now <= p.end) currentIdx = i; });
+
+    const eyebrow = document.getElementById('phaseEyebrow');
+    if(now < phases[0].start){
+      eyebrow.textContent = 'Antes de empezar';
+    } else if(now > target){
+      eyebrow.textContent = '¡Pretemporada en marcha!';
+    } else if(currentIdx >= 0){
+      eyebrow.textContent = phases[currentIdx].label;
+    } else {
+      eyebrow.textContent = 'Plan de verano';
+    }
+
+    const dots = document.querySelectorAll('#phaseDots span');
+    dots.forEach((d,i)=>{
+      if(currentIdx > i) d.classList.add('done');
+      else if(currentIdx === i) d.classList.add('now');
+    });
+
+    // Auto-seleccionar sub-tab de fase actual
+    if(currentIdx >= 0){
+      const btn = document.querySelector('.subtabbtn[data-phase="p'+(currentIdx+1)+'"]');
+      if(btn){
+        document.querySelectorAll('.subtabbtn').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.phase-panel').forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('p'+(currentIdx+1)).classList.add('active');
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
