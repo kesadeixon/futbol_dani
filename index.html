@@ -38,7 +38,7 @@
     font-family:var(--body);
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
-    padding-bottom:84px;
+    padding-bottom:96px;
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important; transition:none !important;}
@@ -100,21 +100,35 @@
 
   /* TABS */
   .tabbar{
-    position:fixed;bottom:0;left:0;right:0;
     background:var(--ink);
-    display:flex;
     border-top:1px solid rgba(255,255,255,.08);
+    position:fixed;left:0;right:0;bottom:0;
     z-index:50;
+    box-shadow:0 -10px 26px rgba(0,0,0,.28);
     padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tabbar-inner{
+    max-width:560px;margin:0 auto;
+    display:flex;
   }
   .tabbtn{
     flex:1;background:none;border:none;color:#8C97A6;
-    font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;
-    padding:12px 4px 10px;cursor:pointer;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:11px 4px 10px;cursor:pointer;
   }
-  .tabbtn .dot{display:block;width:5px;height:5px;border-radius:50%;background:transparent;margin:0 auto 6px;}
-  .tabbtn.active{color:var(--paper);}
-  .tabbtn.active .dot{background:var(--gold);}
+  .tabbtn .icon-wrap{
+    width:40px;height:28px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease;
+  }
+  .tabbtn svg{width:21px;height:21px;color:#8C97A6;transition:color .15s ease;}
+  .tabbtn .tab-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;
+    color:#8C97A6;transition:color .15s ease;
+  }
+  .tabbtn.active .icon-wrap{background:rgba(201,162,39,.20);}
+  .tabbtn.active svg{color:var(--gold);}
+  .tabbtn.active .tab-label{color:var(--paper);font-weight:700;}
 
   main{padding-top:22px;}
   .tab-panel{display:none;}
@@ -274,11 +288,28 @@
 </header>
 
 <nav class="tabbar">
-  <button class="tabbtn active" data-tab="resumen"><span class="dot"></span>Resumen</button>
-  <button class="tabbtn" data-tab="fases"><span class="dot"></span>Fases</button>
-  <button class="tabbtn" data-tab="cuidados"><span class="dot"></span>Cuidados</button>
-  <button class="tabbtn" data-tab="senales"><span class="dot"></span>Señales</button>
-  <button class="tabbtn" data-tab="paraTi"><span class="dot"></span>Para ti</button>
+  <div class="tabbar-inner">
+    <button class="tabbtn active" data-tab="resumen">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg></span>
+      <span class="tab-label">Resumen</span>
+    </button>
+    <button class="tabbtn" data-tab="fases">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3v4M16 3v4"/></svg></span>
+      <span class="tab-label">Fases</span>
+    </button>
+    <button class="tabbtn" data-tab="cuidados">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.8-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.8 11.5c-2.3 4.4-9.8 9-9.8 9Z"/></svg></span>
+      <span class="tab-label">Cuidados</span>
+    </button>
+    <button class="tabbtn" data-tab="senales">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5h13l-3 4 3 4H5"/></svg></span>
+      <span class="tab-label">Señales</span>
+    </button>
+    <button class="tabbtn" data-tab="paraTi">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.9-1L3.6 20l1.1-5a8.4 8.4 0 1 1 16.3-3.5Z"/></svg></span>
+      <span class="tab-label">Para ti</span>
+    </button>
+  </div>
 </nav>
 
 <main class="wrap">
